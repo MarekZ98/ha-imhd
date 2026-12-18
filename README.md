@@ -31,7 +31,7 @@ only from the stop with the shortest walk (`nearest_only`). Stops with the same 
 ## Entity
 
 One sensor per stop, e.g. `sensor.imhd_hodzovo_namestie`: state = time of the next departure (timestamp).
-Attributes: `departures` (up to 10: `line`, `mode`, `destination`, `departs_at`, `scheduled_at`, `realtime`,
+Attributes: `departures` (up to 30: `line`, `mode`, `destination`, `departs_at`, `scheduled_at`, `realtime`,
 `delay_min`, `platform`, `platform_label`, `color`, `text_color`), `status` (`live` / `connecting` / `unavailable`), `last_live`, `stop_id`, `stop_name`,
 `city`, `walk_min`, `lines`.
 Departures are shown only while the board is live (a push younger than 2 minutes).

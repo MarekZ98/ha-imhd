@@ -118,7 +118,7 @@ def board_departures(
     platform_labels: dict[int, str] | None = None,
     line_colors: LineColors | None = None,
 ) -> list[dict[str, Any]]:
-    """All platforms merged (each row keeps its `platform`), filtered by `lines` (empty = all), departed dropped, sorted by expected time, max 10.
+    """All platforms merged (each row keeps its `platform`), filtered by `lines` (empty = all), departed dropped, sorted by expected time, max `DEPARTURES_PER_STOP`.
 
     `platform_label` = the letter iMHD shows for the platform, `color` / `text_color` = the iMHD line colors (None = unknown),
     `terminus` = the trip's terminus (`konecnaZstr`, else the destination).

@@ -48,7 +48,7 @@ STOP_WALK_MIN: Final = "walk_min"
 STOP_LINES: Final = "lines"
 
 MAX_STOPS: Final = 8
-DEPARTURES_PER_STOP: Final = 10
+DEPARTURES_PER_STOP: Final = 30
 LIVE_MS: Final = 120_000
 DEPARTED_GRACE_MS: Final = 30_000
 RETRY_MIN_S: Final = 5

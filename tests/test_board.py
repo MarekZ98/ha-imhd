@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from custom_components.imhd.board import Board, apply_tabs, board_departures, board_status, iso_ms, line_mode
-from custom_components.imhd.const import LIVE_MS
+from custom_components.imhd.const import DEPARTURES_PER_STOP, LIVE_MS
 from custom_components.imhd.meta import LineColor, LineColors
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "tabs-83.json").read_text(encoding="utf-8"))
@@ -27,7 +27,7 @@ def test_maps_the_real_payload_merged_and_sorted() -> None:
     # Three pushes with four platforms; 214, 215 and 216 were pushed twice, the second push replaced the first.
     assert sorted(board) == [213, 214, 215, 216]
     departures = board_departures(board, [], NOW, "ba")
-    assert len(departures) == 10
+    assert len(departures) == DEPARTURES_PER_STOP
     times = [d["departs_at"] for d in departures]
     assert sorted(times) == times
     first = departures[0]
@@ -45,7 +45,7 @@ def test_maps_the_real_payload_merged_and_sorted() -> None:
     # An empty platform is kept on the board without departures.
     assert apply_tabs(board, [{"zastavka": 100, "nastupiste": 217, "timestamp": NOW, "tab": []}]) is True
     assert board[217].departures == []
-    assert len(board_departures(board, [], NOW, "ba")) == 10
+    assert len(board_departures(board, [], NOW, "ba")) == DEPARTURES_PER_STOP
     # One trip listed twice by iMHD stays once.
     twice: Board = {}
     row = {"linka": "93", "cielStr": "Centrum", "cas": NOW + 60_000, "casCP": NOW + 60_000, "typ": "online"}
